@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aseguramiento de Equipos Informáticos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        h1 {
+            color: #2c2c2c;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #6c6c6c;
+            font-size: 1.2em;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .intro-section h2 {
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .intro-card {
+            background: #2c2c2c;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .intro-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: #2c2c2c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #404040;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            opacity: 0;
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .section h2 {
+            color: #2c2c2c;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .tip-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tip-item {
+            background: #fafafa;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #2c2c2c;
+            transition: all 0.3s;
+        }
+
+        .tip-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: #f5f5f5;
+        }
+
+        .tip-item strong {
+            color: #2c2c2c;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .video-gallery {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+        }
+
+        .video-gallery h2 {
+            color: #2c2c2c;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .video-card {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-container iframe {
+            border: none;
+        }
+
+        .video-card h3 {
+            color: #2c2c2c;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .video-card p {
+            color: #6c6c6c;
+            font-size: 0.95em;
+        }
+
+        .conclusion {
+            background: #2c2c2c;
+            color: white;
+            padding: 50px 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .conclusion h2 {
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .conclusion p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto;
+            color: #e0e0e0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6c6c6c;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .section {
+                padding: 25px;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔐 Aseguramiento de Equipos Informáticos</h1>
+            <p class="subtitle">Guía práctica para proteger tu información digital</p>
+        </header>
+
+        <div class="intro-section">
+            <h2>📚 Introducción</h2>
+            <div class="intro-cards">
+                <div class="intro-card">
+                    <h3>🛡️ ¿Qué es asegurar un equipo?</h3>
+                    <p>Es tener conocimiento de técnicas para protegernos de cualquier amenaza que comprometa nuestra integridad y confidencialidad, tanto nuestra como la de los demás.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>✅ ¿Cómo aseguramos un equipo?</h3>
+                    <p>Adoptando hábitos y medidas preventivas, cumpliéndolas una a una detalladamente.</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <button class="nav-btn" onclick="scrollToSection('section1')">🔑 Contraseñas</button>
+            <button class="nav-btn" onclick="scrollToSection('section2')">🔄 Actualizaciones</button>
+            <button class="nav-btn" onclick="scrollToSection('section3')">🦠 Antivirus</button>
+            <button class="nav-btn" onclick="scrollToSection('section4')">🌐 Navegación</button>
+            <button class="nav-btn" onclick="scrollToSection('section5')">💾 Backups</button>
+            <button class="nav-btn" onclick="scrollToSection('section6')">🔒 Seguridad Física</button>
+            <button class="nav-btn" onclick="scrollToSection('videos')">🎬 Videos</button>
+        </nav>
+
+        <div id="section1" class="section">
+            <h2><span class="icon">🔑</span> Contraseñas Seguras</h2>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Complejidad:</strong>
+                    Usa una combinación de letras mayúsculas y minúsculas, números y símbolos. Evita información personal obvia.
+                </li>
+                <li class="tip-item">
+                    <strong>Longitud:</strong>
+                    Se recomienda un mínimo de 12 caracteres; cuanto más larga, más difícil de descifrar.
+                </li>
+                <li class="tip-item">
+                    <strong>Unicidad:</strong>
+                    No uses la misma contraseña para varias cuentas.
+                </li>
+                <li class="tip-item">
+                    <strong>Cambio Periódico:</strong>
+                    Cámbialas regularmente, especialmente para cuentas importantes.
+                </li>
+                <li class="tip-item">
+                    <strong>Gestores de Contraseñas:</strong>
+                    Considera usar estas herramientas para generar y almacenar contraseñas complejas, solo necesitas recordar una contraseña maestra.
+                </li>
+                <li class="tip-item">
+                    <strong>Autenticación de Múltiples Factores (MFA):</strong>
+                    Activa siempre que sea posible la MFA, que añade una capa extra de seguridad (por ejemplo, un código enviado a tu teléfono).
+                </li>
+            </ul>
+        </div>
+
+        <div id="section2" class="section">
+            <h2><span class="icon">🔄</span> Software Actualizado</h2>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Sistema Operativo:</strong>
+                    Asegúrate de que tu sistema operativo (Windows, macOS, Linux, Android, iOS) esté siempre actualizado. Habilita las actualizaciones automáticas.
+                </li>
+                <li class="tip-item">
+                    <strong>Aplicaciones:</strong>
+                    Actualiza regularmente todas las aplicaciones, especialmente navegadores y clientes de correo.
+                </li>
+                <li class="tip-item">
+                    <strong>Firmware de Dispositivos:</strong>
+                    Actualiza el firmware de dispositivos como routers si el fabricante lo permite. Ignorar las actualizaciones deja tu sistema expuesto a exploits, programas maliciosos que aprovechan esas vulnerabilidades.
+                </li>
+            </ul>
+        </div>
+
+        <div id="section3" class="section">
+            <h2><span class="icon">🦠</span> Software Antivirus y Antimalware</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #666;">Este software es esencial para detectar, prevenir y eliminar programas maliciosos (malware) como virus, troyanos, spyware y ransomware.</p>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Instalación:</strong>
+                    Instala un programa antivirus/antimalware de buena reputación en todos tus dispositivos.
+                </li>
+                <li class="tip-item">
+                    <strong>Actualización Constante:</strong>
+                    Asegúrate de que las bases de datos de definiciones de virus se actualicen automáticamente.
+                </li>
+                <li class="tip-item">
+                    <strong>Análisis Periódicos:</strong>
+                    Realiza escaneos completos de tu sistema de forma regular.
+                </li>
+                <li class="tip-item">
+                    <strong>⚠️ Precaución:</strong>
+                    Ningún antivirus es infalible; úsalo como una capa de defensa, no como la única.
+                </li>
+            </ul>
+        </div>
+
+        <div id="section4" class="section">
+            <h2><span class="icon">🌐</span> Navegación Segura y Precaución con la Información</h2>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Sitios Web Sospechosos:</strong>
+                    Evita visitar sitios de dudosa reputación y presta atención a las advertencias del navegador.
+                </li>
+                <li class="tip-item">
+                    <strong>Enlaces y Archivos Adjuntos:</strong>
+                    Sé muy cauto con enlaces y archivos adjuntos en correos o mensajes, especialmente si provienen de remitentes desconocidos o parecen sospechosos. El phishing es una técnica común para robar información.
+                </li>
+                <li class="tip-item">
+                    <strong>Redes Wi-Fi Públicas:</strong>
+                    Son menos seguras. Evita transacciones bancarias o acceder a información sensible en ellas. Si es necesario, usa una Red Privada Virtual (VPN).
+                </li>
+                <li class="tip-item">
+                    <strong>Descargas:</strong>
+                    Descarga software y archivos solo de fuentes oficiales y confiables.
+                </li>
+            </ul>
+        </div>
+
+        <div id="section5" class="section">
+            <h2><span class="icon">💾</span> Copias de Seguridad (Backups)</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #666;">Las copias de seguridad son vitales para recuperar tu información en caso de pérdida, robo, fallo o ataque de ransomware.</p>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Frecuencia:</strong>
+                    Realiza copias de seguridad de tus datos importantes de forma regular.
+                </li>
+                <li class="tip-item">
+                    <strong>Ubicación:</strong>
+                    Guarda las copias en un lugar diferente a tu equipo principal (disco duro externo, nube).
+                </li>
+                <li class="tip-item">
+                    <strong>Verificación:</strong>
+                    Asegúrate periódicamente de que tus copias funcionan correctamente.
+                </li>
+            </ul>
+        </div>
+
+        <div id="section6" class="section">
+            <h2><span class="icon">🔒</span> Seguridad Física</h2>
+            <p style="margin-bottom: 20px; font-size: 1.1em; color: #666;">No olvides proteger físicamente tus dispositivos.</p>
+            <ul class="tip-list">
+                <li class="tip-item">
+                    <strong>Protección contra Robo:</strong>
+                    No dejes tus dispositivos desatendidos y usa contraseñas de bloqueo de pantalla.
+                </li>
+                <li class="tip-item">
+                    <strong>Entorno:</strong>
+                    Protege tus equipos de daños físicos (caídas, líquidos, calor).
+                </li>
+            </ul>
+        </div>
+
+        <div id="videos" class="video-gallery">
+            <h2>🎬 Galería de Videos Tutoriales</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px; font-size: 1.1em;">
+                Aprende con estos videos paso a paso sobre seguridad informática
+            </p>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1BKvowFBsh0TWhiBe3tUNQ4kLcn8GONDg/preview" width="100%" height="200" allow="autoplay" style="border-radius: 10px;"></iframe>
+                    </div>
+                    <h3>🛡️ Verificar Windows Defender</h3>
+                    <p>Aprende a verificar y configurar la protección de tu equipo con Windows Defender.</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1AbvUzVbzEg1kVSUlKaJQLc7Hq5h0Tkkr/preview" width="100%" height="200" allow="autoplay" style="border-radius: 10px;"></iframe>
+                    </div>
+                    <h3>🔥 Reglas de Firewall</h3>
+                    <p>Configuración de reglas de entrada y salida en el firewall de Windows para mayor seguridad.</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1zwQsgj9bIeTMMMpxNV0vbkYy6FK7R53S/preview" width="100%" height="200" allow="autoplay" style="border-radius: 10px;"></iframe>
+                    </div>
+                    <h3>💾 Copia de Seguridad</h3>
+                    <p>Guía completa para crear y gestionar copias de seguridad de tus archivos importantes.</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1LrJrxw_ZfA241-MMBRGiOEI7FlUm5rYy/preview" width="100%" height="200" allow="autoplay" style="border-radius: 10px;"></iframe>
+                    </div>
+                    <h3>🔄 Actualizar Windows</h3>
+                    <p>Proceso paso a paso para mantener tu sistema operativo actualizado y seguro.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="conclusion">
+            <h2>💡 Conclusión</h2>
+            <p>La seguridad informática es una responsabilidad compartida. Al implementar estas técnicas y hábitos en tu vida y al compartir este conocimiento de manera clara y accesible, contribuyes a crear un entorno digital más seguro para todos. Recuerda que la seguridad es un proceso continuo, no un destino final. Mantente informado, sé precavido y ayuda a construir una red más fuerte y protegida.</p>
+        </div>
+
+        <footer>
+            <p>📖 Material educativo - Aseguramiento de Equipos Informáticos</p>
+            <p>Creado con 💙 para mis compañeros de clase</p>
+        </footer>
+    </div>
+
+    <script>
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Animación de aparición progresiva
+        const sections = document.querySelectorAll('.section');
+        sections.forEach((section, index) => {
+            section.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
